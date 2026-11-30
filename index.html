@@ -189,6 +189,7 @@
     padding-bottom: 12px;
     border-bottom: 1px solid var(--gold-line);
     position: relative;
+    gap: 12px;
   }
   .section-head::after {
     content: '';
@@ -201,9 +202,10 @@
   }
   .section-head h3 {
     font-family: 'DM Serif Display', serif;
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 400;
     letter-spacing: -0.3px;
+    line-height: 1.15;
     background: linear-gradient(135deg, var(--cream) 0%, var(--gold-bright) 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -215,9 +217,9 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1.5px;
+    white-space: nowrap;
   }
 
-  /* ===== DROPDOWN ===== */
   .dropdown {
     margin-top: 10px;
     border: 1px solid rgba(201,162,75,0.18);
@@ -308,7 +310,6 @@
     padding: 4px 14px 14px;
   }
 
-  /* ===== CARD ===== */
   .card {
     background: linear-gradient(135deg, rgba(92,18,32,0.55), rgba(44,7,16,0.75));
     border-radius: 18px;
@@ -440,7 +441,7 @@
   @media (min-width: 640px) {
     .brand-name { font-size: 46px; }
     .card-name { font-size: 16px; }
-    .section-head h3 { font-size: 25px; }
+    .section-head h3 { font-size: 24px; }
   }
 </style>
 </head>
@@ -463,7 +464,8 @@
     <div class="tabs" id="tabs">
       <button class="tab active" data-target="beverages">Beverages</button>
       <button class="tab" data-target="starters">Starters</button>
-      <button class="tab" data-target="biryanis">Biryanis</button>
+      <button class="tab" data-target="biryanis">Authentic Kolkata Biryani</button>
+      <button class="tab" data-target="ricebowls">Rice Bowls</button>
       <button class="tab" data-target="sides">Side Dishes</button>
       <button class="tab" data-target="dessert">Dessert</button>
     </div>
@@ -516,11 +518,10 @@
 
     <section class="section" id="biryanis">
       <div class="section-head">
-        <h3>Biryanis</h3>
+        <h3>Authentic Kolkata Biryani</h3>
         <span class="count">13 items</span>
       </div>
 
-      <!-- ===== MUTTON DROPDOWN ===== -->
       <div class="dropdown open">
         <button class="dropdown-toggle" type="button">
           <span class="dropdown-title">
@@ -560,7 +561,6 @@
         </div>
       </div>
 
-      <!-- ===== CHICKEN DROPDOWN ===== -->
       <div class="dropdown">
         <button class="dropdown-toggle" type="button">
           <span class="dropdown-title">
@@ -598,7 +598,6 @@
         </div>
       </div>
 
-      <!-- ===== EGG DROPDOWN ===== -->
       <div class="dropdown">
         <button class="dropdown-toggle" type="button">
           <span class="dropdown-title">
@@ -636,7 +635,6 @@
         </div>
       </div>
 
-      <!-- ===== ALOO DROPDOWN ===== -->
       <div class="dropdown">
         <button class="dropdown-toggle" type="button">
           <span class="dropdown-title">
@@ -674,7 +672,6 @@
         </div>
       </div>
 
-      <!-- ===== EXTRAS DROPDOWN (inside Biryanis) ===== -->
       <div class="dropdown">
         <button class="dropdown-toggle" type="button">
           <span class="dropdown-title">
@@ -696,6 +693,34 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="ricebowls">
+      <div class="section-head">
+        <h3>Rice Bowls</h3>
+        <span class="count">3 items</span>
+      </div>
+
+      <div class="card">
+        <div class="veg-mark nonveg"></div>
+        <div class="card-name">Mangshor Jhilik Bowl</div>
+        <div class="card-price">₹199</div>
+        <div class="card-desc">Mutton rice bowl</div>
+      </div>
+
+      <div class="card">
+        <div class="veg-mark nonveg"></div>
+        <div class="card-name">Cutla Rani Bowl</div>
+        <div class="card-price">₹249</div>
+        <div class="card-desc">Katla fish rice bowl</div>
+      </div>
+
+      <div class="card">
+        <div class="veg-mark nonveg"></div>
+        <div class="card-name">Pathar Bangla Bowl</div>
+        <div class="card-price">₹299</div>
+        <div class="card-desc">Mutton pathar rice bowl</div>
       </div>
     </section>
 
@@ -788,7 +813,7 @@
       });
     });
 
-    /* ===== TABS: smooth scroll + center ===== */
+    /* ===== TABS ===== */
     const tabsContainer = document.getElementById('tabs');
     const tabs = Array.from(document.querySelectorAll('.tab'));
     const sections = tabs.map(tab => document.getElementById(tab.dataset.target));
@@ -874,14 +899,16 @@
 
     window.addEventListener('load', updateActiveFromScroll);
 
-    /* ===== LIVE SPARKLES ===== */
+    /* =========================================================
+       LIVE SPARKLES — back to slow, gentle motion
+       ========================================================= */
     (function () {
       const canvas = document.getElementById('sparkles');
       const ctx = canvas.getContext('2d');
       let W, H, DPR;
       let particles = [];
       const isMobile = window.matchMedia('(max-width: 640px)').matches;
-      const COUNT = isMobile ? 42 : 80;
+      const COUNT = isMobile ? 42 : 80;     // back to gentle density
 
       function resize() {
         DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -903,9 +930,9 @@
           r: rand(0.6, 1.8),
           baseAlpha: rand(0.2, 0.75),
           phase: Math.random() * Math.PI * 2,
-          speed: rand(0.15, 0.5),
-          driftX: rand(-0.06, 0.06),
-          driftY: rand(-0.12, -0.03),
+          speed: rand(0.15, 0.5),           // slow twinkle
+          driftX: rand(-0.06, 0.06),        // slow horizontal drift
+          driftY: rand(-0.12, -0.03),       // slow upward drift
           hue: Math.random() < 0.7 ? 44 : 38
         };
       }
@@ -923,10 +950,12 @@
         ctx.clearRect(0, 0, W, H);
 
         for (const p of particles) {
+          // gentle twinkle
           p.phase += p.speed * dt * 2;
           const twinkle = 0.55 + 0.45 * Math.sin(p.phase);
           const alpha = p.baseAlpha * twinkle;
 
+          // gentle drift
           p.x += p.driftX * dt * 60;
           p.y += p.driftY * dt * 60;
 
@@ -934,14 +963,15 @@
           if (p.x < -10) p.x = W + 10;
           if (p.x > W + 10) p.x = -10;
 
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
+          const glowR = p.r * 6;
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowR);
           grad.addColorStop(0, `hsla(${p.hue}, 80%, 75%, ${alpha})`);
           grad.addColorStop(0.4, `hsla(${p.hue}, 75%, 65%, ${alpha * 0.35})`);
           grad.addColorStop(1, `hsla(${p.hue}, 70%, 55%, 0)`);
 
           ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 6, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, glowR, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = `hsla(${p.hue}, 90%, 90%, ${alpha})`;
