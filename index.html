@@ -496,7 +496,7 @@
       <div class="card">
         <div class="veg-mark nonveg"></div>
         <div class="card-name">Bhetki Kurkure</div>
-        <div class="card-price">₹349</div>
+        <div class="card-price">₹389</div>
         <div class="card-desc">Crispy golden bhetki fingers</div>
         <div class="tag-row"><span class="tag best">Bestseller</span></div>
       </div>
@@ -900,7 +900,7 @@
     window.addEventListener('load', updateActiveFromScroll);
 
     /* =========================================================
-       LIVE SPARKLES — back to slow, gentle motion
+       LIVE SPARKLES
        ========================================================= */
     (function () {
       const canvas = document.getElementById('sparkles');
@@ -908,7 +908,7 @@
       let W, H, DPR;
       let particles = [];
       const isMobile = window.matchMedia('(max-width: 640px)').matches;
-      const COUNT = isMobile ? 42 : 80;     // back to gentle density
+      const COUNT = isMobile ? 42 : 80;
 
       function resize() {
         DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -930,9 +930,9 @@
           r: rand(0.6, 1.8),
           baseAlpha: rand(0.2, 0.75),
           phase: Math.random() * Math.PI * 2,
-          speed: rand(0.15, 0.5),           // slow twinkle
-          driftX: rand(-0.06, 0.06),        // slow horizontal drift
-          driftY: rand(-0.12, -0.03),       // slow upward drift
+          speed: rand(0.15, 0.5),
+          driftX: rand(-0.06, 0.06),
+          driftY: rand(-0.12, -0.03),
           hue: Math.random() < 0.7 ? 44 : 38
         };
       }
@@ -950,12 +950,10 @@
         ctx.clearRect(0, 0, W, H);
 
         for (const p of particles) {
-          // gentle twinkle
           p.phase += p.speed * dt * 2;
           const twinkle = 0.55 + 0.45 * Math.sin(p.phase);
           const alpha = p.baseAlpha * twinkle;
 
-          // gentle drift
           p.x += p.driftX * dt * 60;
           p.y += p.driftY * dt * 60;
 
